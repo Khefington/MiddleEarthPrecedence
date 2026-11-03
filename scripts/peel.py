@@ -28,29 +28,50 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 
-# Level -> (name in the Ansible docs, where this repo defines it)
-LEVELS: dict[int, tuple[str, str]] = {
-    2: ("role defaults", "playbooks/roles/ringbearer/defaults/main.yml"),
-    3: ("inventory file group vars", "inventory/hosts.yml (fellowship: vars:)"),
-    4: ("inventory group_vars/all", "inventory/group_vars/all.yml"),
-    5: ("playbook group_vars/all", "playbooks/group_vars/all.yml"),
-    6: ("inventory group_vars/*", "inventory/group_vars/fellowship.yml"),
-    7: ("playbook group_vars/*", "playbooks/group_vars/fellowship.yml"),
-    8: ("inventory file host vars", "inventory/hosts.yml (frodo:)"),
-    9: ("inventory host_vars/*", "inventory/host_vars/frodo.yml"),
-    10: ("playbook host_vars/*", "playbooks/host_vars/frodo.yml"),
-    11: ("host facts / cached set_fact", "fact_cache/ (via playbooks/seed_fact_cache.yml)"),
-    12: ("play vars", "playbooks/site.yml (vars:)"),
-    13: ("play vars_prompt", "playbooks/site.yml (vars_prompt:)"),
-    14: ("play vars_files", "playbooks/vars/black_gate.yml"),
-    15: ("role vars", "playbooks/roles/ringbearer/vars/main.yml"),
-    16: ("block vars", "playbooks/roles/ringbearer/tasks/main.yml (block vars:)"),
-    17: ("task vars", "playbooks/roles/ringbearer/tasks/report.yml"),
-    18: ("include_vars", "playbooks/roles/ringbearer/vars/cirith_ungol.yml"),
-    19: ("set_facts / registered vars", "playbooks/roles/ringbearer/tasks/main.yml (set_fact)"),
-    20: ("role params", "playbooks/site.yml (roles:)"),
-    21: ("include params", "playbooks/roles/ringbearer/tasks/main.yml (include_tasks vars:)"),
-    22: ("extra vars (-e)", "extra_vars/mount_doom.yml"),
+# Level -> (name in the Ansible docs, where this repo sets it, what it is in plain words)
+LEVELS: dict[int, tuple[str, str, str]] = {
+    2: ("role defaults", "playbooks/roles/ringbearer/defaults/main.yml",
+        "A role's starting values. The weakest level: anything else overrides it."),
+    3: ("inventory file group vars", "inventory/hosts.yml (under fellowship: vars:)",
+        "Group variables written inside the inventory file. Weaker than every group_vars/ folder."),
+    4: ("inventory group_vars/all", "inventory/group_vars/all.yml",
+        "Variables for every host, in the group_vars/ folder next to the inventory."),
+    5: ("playbook group_vars/all", "playbooks/group_vars/all.yml",
+        "Variables for every host, in the group_vars/ folder next to the playbook."),
+    6: ("inventory group_vars/*", "inventory/group_vars/fellowship.yml",
+        "Variables for one named group, in the folder next to the inventory."),
+    7: ("playbook group_vars/*", "playbooks/group_vars/fellowship.yml",
+        "Variables for one named group, in the folder next to the playbook."),
+    8: ("inventory file host vars", "inventory/hosts.yml (under frodo:)",
+        "Variables for one host, written inside the inventory file."),
+    9: ("inventory host_vars/*", "inventory/host_vars/frodo.yml",
+        "Variables for one host, in the host_vars/ folder next to the inventory."),
+    10: ("playbook host_vars/*", "playbooks/host_vars/frodo.yml",
+         "Variables for one host, in the host_vars/ folder next to the playbook."),
+    11: ("host facts / cached set_fact", "fact_cache/ (written by playbooks/seed_fact_cache.yml)",
+         "Facts remembered from an earlier run in the fact cache."),
+    12: ("play vars", "playbooks/site.yml (vars:)",
+         "Variables written directly in the play's vars: section."),
+    13: ("play vars_prompt", "playbooks/site.yml (vars_prompt:)",
+         "The answer to a question the playbook asks when it starts."),
+    14: ("play vars_files", "playbooks/vars/black_gate.yml",
+         "Variables loaded from another file by the play's vars_files: list."),
+    15: ("role vars", "playbooks/roles/ringbearer/vars/main.yml",
+         "A role's vars/main.yml. Strong: it beats the inventory and the play."),
+    16: ("block vars", "playbooks/roles/ringbearer/tasks/main.yml (vars: on the block)",
+         "Variables on a block. They apply to every task inside the block."),
+    17: ("task vars", "playbooks/roles/ringbearer/tasks/report.yml",
+         "Variables on a single task. They apply to that task only."),
+    18: ("include_vars", "playbooks/roles/ringbearer/vars/cirith_ungol.yml",
+         "A file of variables loaded by a task while the play runs."),
+    19: ("set_facts / registered vars", "playbooks/roles/ringbearer/tasks/main.yml (set_fact)",
+         "A variable set by a task while the play runs (set_fact or register)."),
+    20: ("role params", "playbooks/site.yml (under roles:)",
+         "A value handed to a role when the play calls it. Beats set_fact."),
+    21: ("include params", "playbooks/roles/ringbearer/tasks/main.yml (vars: on include_tasks)",
+         "Variables passed into include_tasks. They apply to every included task."),
+    22: ("extra vars (-e)", "extra_vars/mount_doom.yml, passed with -e",
+         "Variables given on the command line with -e. Nothing beats them."),
 }
 FILE_MARKED_LEVELS = sorted(set(LEVELS) - {11, 22})
 
@@ -162,14 +183,19 @@ def main() -> int:
         ap.error(f"level must be one of {min(LEVELS)}-{max(LEVELS)}")
     won, value, info = peel(args.level, keep=args.keep)
     if won is None:
-        print("Ansible failed:\n" + info, file=sys.stderr)
+        print("Ansible failed. Its output is below:\n" + info, file=sys.stderr)
         return 2
-    removed = [k for k in LEVELS if k > args.level]
-    print(f"Removed levels: {', '.join(map(str, removed)) or 'none'}")
+    kept = f"levels {min(LEVELS)}-{args.level}" if args.level > min(LEVELS) else f"level {args.level}"
+    removed = (f"levels {args.level + 1}-{max(LEVELS)}" if args.level < max(LEVELS) - 1
+               else f"level {max(LEVELS)}" if args.level < max(LEVELS) else "nothing")
+    name, where, what = LEVELS[won]
+    print(f"Kept {kept}. Removed {removed}.")
+    print("Your own files were not changed (this ran in a temporary copy).\n")
     print(f"Winner: {value}")
-    print(f"        defined in {LEVELS[won][1]}")
+    print(f"Where:  {where}")
+    print(f"What:   {what}")
     if args.keep:
-        print(f"Temp copy kept at: {info}")
+        print(f"\nThe temporary copy is kept here, so you can look at the edited files:\n  {info}")
     return 0 if won == args.level else 1
 
 

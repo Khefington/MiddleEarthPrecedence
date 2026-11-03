@@ -1,5 +1,18 @@
 ---
+# =====================================================================
+# LEVEL 06 - inventory group_vars/<group name>
+# =====================================================================
+# WHAT IS THIS FILE?
+#   Variables for the "fellowship" group (the file name is the group name).
+#   A named group is more specific than "all", so this beats the
+#   all.yml files at levels 04 and 05.
+#
+# WHAT DOES IT BEAT?   Levels 02-05.
+# WHAT BEATS IT?       Level 07 (playbooks/group_vars/fellowship.yml) and up.
+#
+# REMOVED IN:          Lesson 4, Step 5
 the_one_ring: "[06] inventory group_vars/fellowship | Hidden from the Black Riders at the Prancing Pony"  # LEVEL:06
 
-# Side quest (council.yml): the parent group's value.
+# Used only by the Lesson 6 side quest (playbooks/council.yml).
+# This is the PARENT group's value. Child groups can override it.
 council_seat: "fellowship | a plain seat at the Council of Elrond"

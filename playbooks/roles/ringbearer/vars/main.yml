@@ -1,4 +1,16 @@
 ---
-# Role vars are strong. They beat inventory, play vars and vars_files,
-# which surprises people who expect them to work like defaults.
+# =====================================================================
+# LEVEL 15 - role vars
+# =====================================================================
+# WHAT IS THIS FILE?
+#   A role's vars/main.yml. It loads automatically when the role runs.
+#
+#   COMMON SURPRISE: these are NOT weak like defaults. Role vars beat
+#   everything in the inventory, the play's vars, and vars_files. If a
+#   role puts a setting here, users can't change it from their inventory.
+#
+# WHAT DOES IT BEAT?   Levels 02-14.
+# WHAT BEATS IT?       Level 16 (block vars) and up.
+#
+# REMOVED IN:          Lesson 2, Step 7
 the_one_ring: "[15] role vars | Shown to Faramir at Henneth Annun"  # LEVEL:15

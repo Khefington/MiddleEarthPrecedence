@@ -1,7 +1,19 @@
 ---
-# Writes fact_cache/frodo, which provides level 11 (cached facts) on later runs.
-# The repo ships with this file already seeded. Re-run this to regenerate it:
+# =====================================================================
+# LEVEL 11 - host facts / cached set_fact
+# =====================================================================
+# WHAT DOES THIS DO?
+#   Saves the_one_ring as a "fact" in the fact cache (the fact_cache/
+#   folder). Saved facts are remembered between runs, so on every LATER
+#   run of site.yml, level 11 is present.
+#
+#   "cacheable: true" is what tells set_fact to save the value.
+#
+# HOW TO RUN IT (from the repo root):
 #   ansible-playbook playbooks/seed_fact_cache.yml
+#
+# You run this once during setup (Lesson 0).
+# To remove level 11:  ansible-playbook playbooks/clear_fact_cache.yml
 - name: Leave a memory at Amon Hen
   hosts: frodo
   gather_facts: false

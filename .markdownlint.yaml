@@ -1,0 +1,6 @@
+---
+# Lessons use long lines, inline HTML-free tables and emoji checkpoints.
+MD013: false        # line length
+MD033: false        # inline HTML
+MD036: false        # emphasis used as a heading ("**You should see:**")
+MD038: false        # we show `# ` (with its space) on purpose

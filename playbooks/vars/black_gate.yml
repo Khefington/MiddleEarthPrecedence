@@ -1,2 +1,15 @@
 ---
+# =====================================================================
+# LEVEL 14 - play vars_files
+# =====================================================================
+# WHAT IS THIS FILE?
+#   A plain variables file. playbooks/site.yml loads it with:
+#       vars_files:
+#         - vars/black_gate.yml
+#   Variables loaded this way beat the play's own "vars:" section (12).
+#
+# WHAT DOES IT BEAT?   Levels 02-13.
+# WHAT BEATS IT?       Level 15 (role vars) and up.
+#
+# REMOVED IN:          Lesson 3, Step 1
 the_one_ring: "[14] vars_files | Before the Black Gate, which is shut"  # LEVEL:14

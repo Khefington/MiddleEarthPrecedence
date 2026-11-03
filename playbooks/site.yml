@@ -1,12 +1,31 @@
 ---
-# The main quest. Run from the repo root:
-#   ansible-playbook playbooks/site.yml                              -> [21]
-#   ansible-playbook playbooks/site.yml -e @extra_vars/mount_doom.yml -> [22]
-# Then comment out the highest "# LEVEL:NN" line and run it again.
-- name: The Quest of the Ring
-  hosts: frodo
-  gather_facts: false
+# =====================================================================
+# playbooks/site.yml - THE MAIN PLAYBOOK. This is the one you run.
+# =====================================================================
+# HOW TO RUN IT (always from the repo root):
+#   ansible-playbook playbooks/site.yml
+#
+# It asks you a question first (level 13). Just press Enter.
+# Then look for this in the output:
+#   TASK [ringbearer : Where is the Ring?]
+#   ok: [frodo] => {
+#       "msg": "[21] include params | Held over the Crack of Doom"
+#   }
+# The number in [brackets] is the level that won.
+#
+# This file holds FOUR levels of the_one_ring:
+#   LEVEL 12  play vars       (the "vars:" section)
+#   LEVEL 13  vars_prompt     (the question it asks you)
+#   LEVEL 14  vars_files      (loads vars/black_gate.yml)
+#   LEVEL 20  role params     (a value handed to the role in "roles:")
 
+- name: The Quest of the Ring
+  hosts: frodo          # run on one host, frodo
+  gather_facts: false   # don't collect system facts (we don't need them)
+
+  # LEVEL 13 - vars_prompt: ask the person running the playbook.
+  #   To remove this level, put "# " in front of the 4 lines between
+  #   BEGIN and END. Removed in Lesson 3, Step 2.
   vars_prompt:
     # BEGIN LEVEL:13
     - name: the_one_ring
@@ -15,14 +34,19 @@
       private: false
     # END LEVEL:13
 
+  # LEVEL 14 - vars_files: load variables from another file.
+  #   The value is in playbooks/vars/black_gate.yml. Removed in Lesson 3, Step 1.
   vars_files:
     - vars/black_gate.yml
 
+  # LEVEL 12 - play vars: variables written directly in the play.
+  #   Removed in Lesson 3, Step 3.
   vars:
     quest: destroy the One Ring
     the_one_ring: "[12] play vars | Lost among the crags of the Emyn Muil"  # LEVEL:12
 
   roles:
     - role: ringbearer
-      # A key on a role entry that isn't a keyword is a "role param".
+      # LEVEL 20 - role params: a value handed straight to the role.
+      #   It beats set_fact (19). Removed in Lesson 2, Step 2.
       the_one_ring: "[20] role params | Carried up the slopes of Mount Doom"  # LEVEL:20

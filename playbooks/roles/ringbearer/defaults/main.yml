@@ -1,3 +1,15 @@
 ---
-# Role defaults are the weakest variables. Everything else beats them.
+# =====================================================================
+# LEVEL 02 - role defaults (the weakest variable level)
+# =====================================================================
+# WHAT IS THIS FILE?
+#   A role is a reusable bundle of tasks. Its defaults/main.yml holds
+#   starting values that anyone can override from anywhere.
+#
+#   Rule of thumb: when you write a role, put every setting a user might
+#   want to change HERE, not in vars/main.yml.
+#
+# WHAT DOES IT BEAT?   Nothing. Every other level beats it.
+#
+# REMOVED IN:          Lesson 5, Step 1 (then the variable is undefined)
 the_one_ring: "[02] role defaults | Lost in Gollum's cave beneath the Misty Mountains"  # LEVEL:02

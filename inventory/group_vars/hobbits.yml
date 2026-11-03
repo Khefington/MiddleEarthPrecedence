@@ -1,3 +1,7 @@
 ---
-# Side quest (council.yml): a child group beats its parent (fellowship).
+# =====================================================================
+# Lesson 6 side quest - the "hobbits" group
+# =====================================================================
+# hobbits is a CHILD of fellowship. A child group beats its parent,
+# so sam, merry and pippin get this seat instead of the fellowship one.
 council_seat: "hobbits | a cushion on the floor, feet dangling"

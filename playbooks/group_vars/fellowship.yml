@@ -1,2 +1,13 @@
 ---
+# =====================================================================
+# LEVEL 07 - playbook group_vars/<group name>
+# =====================================================================
+# WHAT IS THIS FILE?
+#   Variables for the "fellowship" group, in the folder next to the
+#   PLAYBOOK. It beats inventory/group_vars/fellowship.yml (level 06).
+#
+# WHAT DOES IT BEAT?   Levels 02-06.
+# WHAT BEATS IT?       Level 08 (host vars inside inventory/hosts.yml) and up.
+#
+# REMOVED IN:          Lesson 4, Step 4
 the_one_ring: "[07] playbook group_vars/fellowship | Slipped on in the dark at Weathertop"  # LEVEL:07

@@ -1,4 +1,16 @@
 ---
-# Pass with:  ansible-playbook playbooks/site.yml -e @extra_vars/mount_doom.yml
-# Extra vars (-e) always win. Nothing in a playbook can override them.
+# =====================================================================
+# LEVEL 22 - extra vars (the strongest level)
+# =====================================================================
+# WHAT IS THIS FILE?
+#   Nothing reads this file unless you name it on the command line:
+#       ansible-playbook playbooks/site.yml -e @extra_vars/mount_doom.yml
+#   "-e" means "extra vars". The "@" means "read the variables from this file".
+#
+#   You can also pass a single variable directly:
+#       ansible-playbook playbooks/site.yml -e "the_one_ring=hello"
+#
+#   Extra vars ALWAYS win. Nothing inside a playbook can override them.
+#
+# USED IN:             Lesson 1, Step 2
 the_one_ring: "[22] extra vars | Unmade in the fires of Mount Doom"

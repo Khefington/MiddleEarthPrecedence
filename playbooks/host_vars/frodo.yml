@@ -1,2 +1,13 @@
 ---
+# =====================================================================
+# LEVEL 10 - playbook host_vars/<host name>
+# =====================================================================
+# WHAT IS THIS FILE?
+#   Variables for ONE host (frodo), in the folder next to the PLAYBOOK.
+#   This is the strongest of all the inventory-style levels.
+#
+# WHAT DOES IT BEAT?   Levels 02-09.
+# WHAT BEATS IT?       Level 11 (cached facts) and up.
+#
+# REMOVED IN:          Lesson 4, Step 1
 the_one_ring: "[10] playbook host_vars/frodo | Refused by Galadriel at her Mirror"  # LEVEL:10

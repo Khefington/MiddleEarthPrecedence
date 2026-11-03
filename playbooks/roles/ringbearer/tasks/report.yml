@@ -1,6 +1,14 @@
 ---
-# This task sits inside every scope at once: the play, the role, the block,
-# the include and its own task vars. So all 21 levels compete right here.
+# =====================================================================
+# The task that prints the answer
+# =====================================================================
+# This is the ONLY task that prints the_one_ring. It sits inside every
+# layer at once: the play, the role, the block, the include, and its
+# own task vars. So all the levels compete right here, and the one that
+# wins is the one you see.
+#
+# LEVEL 17 - task vars: the "vars:" on this one task. They apply ONLY
+#   to this task. Removed in Lesson 2, Step 5.
 - name: Where is the Ring?
   ansible.builtin.debug:
     msg: "{{ the_one_ring }}"

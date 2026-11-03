@@ -1,6 +1,14 @@
 ---
-# Side quest: how groups merge when one host is in several of them.
+# =====================================================================
+# Lesson 6 side quest - the Council of Elrond
+# =====================================================================
+# Shows what happens when one host is in SEVERAL groups.
+#
+# HOW TO RUN IT (from the repo root):
 #   ansible-playbook playbooks/council.yml
+#
+# It prints council_seat for every member of the Fellowship.
+# The values come from inventory/group_vars/.
 - name: The Council of Elrond
   hosts: fellowship
   gather_facts: false

@@ -1,5 +1,7 @@
-# Precedence details have changed between releases, so pin the version the
-# lab is tested against. CI also runs older supported releases.
-ansible-core==2.22.0
+# Tested on ansible-core 2.20, 2.21 and 2.22.
+# pip picks the newest of those that your Python supports:
+#   Python 3.12  -> ansible-core 2.20
+#   Python 3.13+ -> ansible-core 2.22
+ansible-core>=2.20,<2.23
 pytest>=8
 yamllint>=1.35

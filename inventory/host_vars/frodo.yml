@@ -1,2 +1,16 @@
 ---
+# =====================================================================
+# LEVEL 09 - inventory host_vars/<host name>
+# =====================================================================
+# WHAT IS THIS FILE?
+#   Files in a "host_vars" folder hold variables for ONE host. The file
+#   name is the host name, so this file only affects frodo.
+#
+#   Host variables beat group variables. A single host is more specific
+#   than a group.
+#
+# WHAT DOES IT BEAT?   Levels 02-08.
+# WHAT BEATS IT?       Level 10 (playbooks/host_vars/frodo.yml) and up.
+#
+# REMOVED IN:          Lesson 4, Step 2
 the_one_ring: "[09] inventory host_vars/frodo | Weighing heavier in the Mines of Moria"  # LEVEL:09

@@ -1,17 +1,38 @@
 ---
+# =====================================================================
+# The ringbearer role's tasks. These run in order, top to bottom.
+# =====================================================================
+# This file holds FOUR levels of the_one_ring:
+#   LEVEL 18  include_vars    (task 1 loads vars/cirith_ungol.yml)
+#   LEVEL 19  set_fact        (task 2)
+#   LEVEL 16  block vars      (the "vars:" on the block in task 3)
+#   LEVEL 21  include params  (the "vars:" on include_tasks inside the block)
+
+# Task 1 - load a variables file while the play is running (LEVEL 18).
 - name: Sam takes up the Ring (include_vars)
   ansible.builtin.include_vars:
     file: cirith_ungol.yml
 
+# Task 2 - set a variable while the play is running (LEVEL 19).
+#   set_fact beats almost everything... but not role params (20),
+#   include params (21) or extra vars (22).
+#   Removed in Lesson 2, Step 3.
 - name: Frodo takes it back (set_fact)
   ansible.builtin.set_fact:
     reached_gorgoroth: true
     the_one_ring: "[19] set_fact | Dragged across the plains of Gorgoroth"  # LEVEL:19
 
+# Task 3 - a "block" groups tasks together.
+#   The "vars:" on a block apply to every task inside it (LEVEL 16).
+#   Removed in Lesson 2, Step 6.
 - name: Climb toward the end of the quest
   vars:
     the_one_ring: "[16] block vars | Climbing the Stairs of Cirith Ungol"  # LEVEL:16
   block:
+    # include_tasks pulls in the tasks from report.yml.
+    #   The "vars:" here are "include params" (LEVEL 21). They apply to
+    #   every task in report.yml, and they beat almost everything.
+    #   Removed in Lesson 2, Step 1.
     - name: Enter the Sammath Naur
       ansible.builtin.include_tasks:
         file: report.yml

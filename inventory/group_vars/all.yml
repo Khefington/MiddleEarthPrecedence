@@ -1,2 +1,17 @@
 ---
+# =====================================================================
+# LEVEL 04 - inventory group_vars/all
+# =====================================================================
+# WHAT IS THIS FILE?
+#   Files in a "group_vars" folder hold variables for a group. The file
+#   name is the group name, so "all.yml" applies to every host.
+#
+#   This group_vars folder sits next to the INVENTORY (inventory/).
+#   There's another one next to the PLAYBOOK (playbooks/group_vars/).
+#   The playbook one is stronger.
+#
+# WHAT DOES IT BEAT?   Level 03 (vars written inside hosts.yml).
+# WHAT BEATS IT?       Level 05 (playbooks/group_vars/all.yml) and up.
+#
+# REMOVED IN:          Lesson 4, Step 7
 the_one_ring: "[04] inventory group_vars/all | In an envelope on the mantelpiece at Bag End"  # LEVEL:04

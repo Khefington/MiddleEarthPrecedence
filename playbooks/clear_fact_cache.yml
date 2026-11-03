@@ -1,0 +1,14 @@
+---
+# WHAT THIS DOES
+#   Empties the fact cache for frodo. That removes level 11 (cached facts).
+#
+# HOW TO RUN IT (from the repo root)
+#   ansible-playbook playbooks/clear_fact_cache.yml
+#
+# To put level 11 back, run playbooks/seed_fact_cache.yml again.
+- name: Forget what happened at Amon Hen
+  hosts: frodo
+  gather_facts: false
+  tasks:
+    - name: Clear frodo's cached facts
+      ansible.builtin.meta: clear_facts

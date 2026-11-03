@@ -1,3 +1,14 @@
 ---
-# group_vars/ next to the PLAYBOOK beats group_vars/ next to the INVENTORY.
+# =====================================================================
+# LEVEL 05 - playbook group_vars/all
+# =====================================================================
+# WHAT IS THIS FILE?
+#   The same idea as inventory/group_vars/all.yml (level 04), but this
+#   folder sits next to the PLAYBOOK. When both exist, the playbook
+#   folder wins.
+#
+# WHAT DOES IT BEAT?   Levels 02-04.
+# WHAT BEATS IT?       Level 06 (inventory/group_vars/fellowship.yml) and up.
+#
+# REMOVED IN:          Lesson 4, Step 6
 the_one_ring: "[05] playbook group_vars/all | On a chain around Frodo's neck in the Shire"  # LEVEL:05

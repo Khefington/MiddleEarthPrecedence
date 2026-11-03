@@ -1,4 +1,17 @@
 ---
-# Loaded at runtime by include_vars in tasks/main.yml.
+# =====================================================================
+# LEVEL 18 - include_vars
+# =====================================================================
+# WHAT IS THIS FILE?
+#   A variables file that is loaded WHILE the play runs, by this task in
+#   tasks/main.yml:
+#       - ansible.builtin.include_vars:
+#           file: cirith_ungol.yml
+#   Variables loaded this way stay set for the rest of the play.
+#
+# WHAT DOES IT BEAT?   Levels 02-17.
+# WHAT BEATS IT?       Level 19 (set_fact) and up.
+#
+# REMOVED IN:          Lesson 2, Step 4
 sam_carries_the_ring: true
 the_one_ring: "[18] include_vars | Taken up by Sam at the Tower of Cirith Ungol"  # LEVEL:18
