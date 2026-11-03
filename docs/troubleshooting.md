@@ -19,6 +19,40 @@ You should see `(.venv)` at the start of your prompt. If the `source` command fa
 
 ---
 
+## `No matching distribution found for ansible-core==2.22.0`
+
+You may also see `Ignored the following versions that require a different python version: 2.22.0 Requires-Python >=3.13`.
+
+**Cause:** you have an **old copy** of the course. The first version required exactly ansible-core 2.22.0, which needs Python 3.13 or newer.
+
+**Fix:** get the latest copy of the course. To check which copy you have:
+
+```bash
+grep ansible-core requirements.txt
+```
+
+The current copy says `ansible-core>=2.20,<2.23`. That works on Python 3.12 and newer, and pip picks the right version for you: 2.21 on Python 3.12, and 2.22 on Python 3.13 and newer.
+
+If you can't get a new copy, change that line in `requirements.txt` to `ansible-core>=2.20,<2.23` yourself, save the file, and run `pip install -r requirements.txt` again.
+
+---
+
+## `Requires-Python` errors for every ansible-core version from 2.20 up
+
+**Cause:** your Python is older than 3.12. Check with `python3 --version`.
+
+**Fix:** install a newer Python (see [Lesson 0, Step 2](00-setup.md#step-2-check-that-python-and-git-are-installed)). Then delete the old virtual environment and make a new one:
+
+```bash
+deactivate
+rm -rf .venv
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+---
+
 ## `Could not match supplied host pattern, ignoring: frodo`
 
 You may also see `No inventory was parsed` and `skipping: no hosts matched`.

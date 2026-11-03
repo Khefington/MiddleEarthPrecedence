@@ -78,6 +78,8 @@ A **virtual environment** ("venv") is a private folder of Python packages for th
 python3 -m venv .venv
 ```
 
+> If your prompt already starts with the name of a different environment, such as `(venv)` or `(base)`, run `deactivate` first (for conda, run `conda deactivate`). Mixing environments makes errors confusing.
+
 Now **activate** it. This tells your terminal to use the programs inside the venv:
 
 ```bash
@@ -103,7 +105,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-This reads the list in `requirements.txt` and installs Ansible, plus two small tools used by the automatic tests. It takes a minute or two.
+This reads the list in `requirements.txt` and installs Ansible, plus two small tools used by the automatic tests. It takes a minute or two. pip picks the newest Ansible your Python supports: ansible-core 2.21 on Python 3.12, and 2.22 on Python 3.13 and newer. Both work.
+
+If you see `ERROR: No matching distribution found for ansible-core`, see [troubleshooting](troubleshooting.md#no-matching-distribution-found-for-ansible-core2220).
 
 Check that it worked:
 
