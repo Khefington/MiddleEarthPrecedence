@@ -1,0 +1,28 @@
+---
+# The main quest. Run from the repo root:
+#   ansible-playbook playbooks/site.yml                              -> [21]
+#   ansible-playbook playbooks/site.yml -e @extra_vars/mount_doom.yml -> [22]
+# Then comment out the highest "# LEVEL:NN" line and run it again.
+- name: The Quest of the Ring
+  hosts: frodo
+  gather_facts: false
+
+  vars_prompt:
+    # BEGIN LEVEL:13
+    - name: the_one_ring
+      prompt: "Where is the Ring? (press Enter to accept the default)"
+      default: "[13] vars_prompt | Glimmering over the Dead Marshes"
+      private: false
+    # END LEVEL:13
+
+  vars_files:
+    - vars/black_gate.yml
+
+  vars:
+    quest: destroy the One Ring
+    the_one_ring: "[12] play vars | Lost among the crags of the Emyn Muil"  # LEVEL:12
+
+  roles:
+    - role: ringbearer
+      # A key on a role entry that isn't a keyword is a "role param".
+      the_one_ring: "[20] role params | Carried up the slopes of Mount Doom"  # LEVEL:20

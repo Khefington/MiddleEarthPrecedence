@@ -1,0 +1,3 @@
+---
+# group_vars/ next to the PLAYBOOK beats group_vars/ next to the INVENTORY.
+the_one_ring: "[05] playbook group_vars/all | On a chain around Frodo's neck in the Shire"  # LEVEL:05

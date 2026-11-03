@@ -1,0 +1,5 @@
+---
+the_one_ring: "[06] inventory group_vars/fellowship | Hidden from the Black Riders at the Prancing Pony"  # LEVEL:06
+
+# Side quest (council.yml): the parent group's value.
+council_seat: "fellowship | a plain seat at the Council of Elrond"

@@ -1,0 +1,4 @@
+---
+# Role vars are strong. They beat inventory, play vars and vars_files,
+# which surprises people who expect them to work like defaults.
+the_one_ring: "[15] role vars | Shown to Faramir at Henneth Annun"  # LEVEL:15

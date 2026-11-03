@@ -1,0 +1,35 @@
+---
+name: precedence
+
+"on":
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"  # weekly: catches behaviour changes in new releases
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt ansible-lint
+      - run: yamllint .
+      - run: ansible-lint
+
+  ladder:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ansible-core: ["2.20", "2.21", "2.22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install "ansible-core~=${{ matrix.ansible-core }}.0" pytest
+      - run: pytest -v
+      - run: python3 scripts/peel.py --ladder

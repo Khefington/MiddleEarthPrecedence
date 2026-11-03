@@ -1,0 +1,5 @@
+# Precedence details have changed between releases, so pin the version the
+# lab is tested against. CI also runs older supported releases.
+ansible-core==2.22.0
+pytest>=8
+yamllint>=1.35

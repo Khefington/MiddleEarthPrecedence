@@ -1,0 +1,19 @@
+---
+- name: Sam takes up the Ring (include_vars)
+  ansible.builtin.include_vars:
+    file: cirith_ungol.yml
+
+- name: Frodo takes it back (set_fact)
+  ansible.builtin.set_fact:
+    reached_gorgoroth: true
+    the_one_ring: "[19] set_fact | Dragged across the plains of Gorgoroth"  # LEVEL:19
+
+- name: Climb toward the end of the quest
+  vars:
+    the_one_ring: "[16] block vars | Climbing the Stairs of Cirith Ungol"  # LEVEL:16
+  block:
+    - name: Enter the Sammath Naur
+      ansible.builtin.include_tasks:
+        file: report.yml
+      vars:
+        the_one_ring: "[21] include params | Held over the Crack of Doom"  # LEVEL:21

@@ -1,0 +1,8 @@
+---
+profile: production
+exclude_paths:
+  - .github/
+  - fact_cache/
+skip_list:
+  # The lab defines one variable on purpose in every role/play scope.
+  - var-naming[no-role-prefix]

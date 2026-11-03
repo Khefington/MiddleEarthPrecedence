@@ -1,0 +1,6 @@
+---
+# Side quest (council.yml): frodo is in both hobbits and ringbearers.
+# Both are children of fellowship (same depth), so Ansible merges them
+# alphabetically by name. "ringbearers" sorts after "hobbits", so it wins,
+# unless ansible_group_priority says otherwise (see inventory/hosts.yml).
+council_seat: "ringbearers | the seat beside Elrond himself"

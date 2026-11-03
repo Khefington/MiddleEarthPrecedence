@@ -1,0 +1,3 @@
+---
+# Role defaults are the weakest variables. Everything else beats them.
+the_one_ring: "[02] role defaults | Lost in Gollum's cave beneath the Misty Mountains"  # LEVEL:02

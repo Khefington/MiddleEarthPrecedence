@@ -1,0 +1,4 @@
+---
+# Loaded at runtime by include_vars in tasks/main.yml.
+sam_carries_the_ring: true
+the_one_ring: "[18] include_vars | Taken up by Sam at the Tower of Cirith Ungol"  # LEVEL:18

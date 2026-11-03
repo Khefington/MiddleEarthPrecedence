@@ -1,0 +1,10 @@
+---
+# Side quest: how groups merge when one host is in several of them.
+#   ansible-playbook playbooks/council.yml
+- name: The Council of Elrond
+  hosts: fellowship
+  gather_facts: false
+  tasks:
+    - name: Who sits where?
+      ansible.builtin.debug:
+        msg: "{{ council_seat }}"

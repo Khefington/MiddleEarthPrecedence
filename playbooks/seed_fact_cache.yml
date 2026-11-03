@@ -1,0 +1,12 @@
+---
+# Writes fact_cache/frodo, which provides level 11 (cached facts) on later runs.
+# The repo ships with this file already seeded. Re-run this to regenerate it:
+#   ansible-playbook playbooks/seed_fact_cache.yml
+- name: Leave a memory at Amon Hen
+  hosts: frodo
+  gather_facts: false
+  tasks:
+    - name: Cache the Ring's location as a fact
+      ansible.builtin.set_fact:
+        the_one_ring: "[11] cached fact | Clutched at Amon Hen as the Fellowship breaks"
+        cacheable: true

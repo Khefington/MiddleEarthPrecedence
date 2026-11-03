@@ -1,0 +1,7 @@
+# Written by playbooks/seed_fact_cache.yml. The cache format depends on the
+# ansible-core version and stores absolute paths, so it isn't committed.
+fact_cache/*
+!fact_cache/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/

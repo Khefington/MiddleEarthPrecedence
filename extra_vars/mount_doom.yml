@@ -1,0 +1,4 @@
+---
+# Pass with:  ansible-playbook playbooks/site.yml -e @extra_vars/mount_doom.yml
+# Extra vars (-e) always win. Nothing in a playbook can override them.
+the_one_ring: "[22] extra vars | Unmade in the fires of Mount Doom"

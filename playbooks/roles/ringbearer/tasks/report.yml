@@ -1,0 +1,8 @@
+---
+# This task sits inside every scope at once: the play, the role, the block,
+# the include and its own task vars. So all 21 levels compete right here.
+- name: Where is the Ring?
+  ansible.builtin.debug:
+    msg: "{{ the_one_ring }}"
+  vars:
+    the_one_ring: "[17] task vars | In the dark of Shelob's Lair"  # LEVEL:17
